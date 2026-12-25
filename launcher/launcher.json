@@ -1,0 +1,17 @@
+{
+  "title": "Overboard!",
+  "repo": "sp00nznet/overboard-recomp",
+  "accent": "#c8a030",
+  "note": {
+    "default": "The build takes 5 to 15 minutes and about 3 GB. Python (with pefile and capstone) and the Visual Studio 2022 Build Tools (about 3 GB) are installed if they are missing. Choose the folder holding the .cue and .bin files of your Overboard! CD, or a .zip of them: the music is on the disc's audio tracks, and the game asks for its CD without them."
+  },
+  "game": {
+    "name": "Overboard! (CD image)",
+    "files": ["*.cue|*.zip"]
+  },
+  "sources": [{ "repo": "sp00nznet/pcrecomp", "ref": "main", "dir": "pcrecomp" }],
+  "setup": {
+    "default": ["cmd", "/c", "Setup.cmd", "-Yes", "-Disc", "{game}"]
+  },
+  "play": "Overboard!.lnk"
+}

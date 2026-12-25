@@ -1,0 +1,19 @@
+opened psyglogo 30
+wait 1
+vk 0x1B
+opened dolby 10
+wait 1
+vk 0x1B
+opened intro 10
+wait 1
+vk 0x1B
+wait 3
+key esc 150
+wait 1.5
+key left 150
+wait 0.5
+shot q00
+key enter 150
+wait 8
+say still here
+quit

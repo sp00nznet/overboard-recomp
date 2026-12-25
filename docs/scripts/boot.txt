@@ -1,0 +1,19 @@
+wait 6
+shot a0
+wait 4
+shot a1
+wait 6
+shot a2
+wait 6
+shot a3
+wait 8
+shot a4
+key esc 120
+wait 4
+shot a5
+key esc 120
+wait 6
+shot a6
+wait 5
+shot a7
+quit

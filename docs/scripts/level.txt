@@ -1,0 +1,62 @@
+opened psyglogo 30
+wait 1
+vk 0x1B
+opened dolby 10
+wait 1
+vk 0x1B
+opened intro 10
+wait 1
+vk 0x1B
+wait 3
+key enter 150
+wait 2
+key enter 150
+wait 3
+shot l00
+wait 4
+shot l01
+wait 4
+shot l02
+dump d0
+down up
+wait 2
+shot l03
+wait 2
+shot l04
+dump d1
+down right
+wait 1.5
+up right
+shot l05
+wait 3
+shot l06
+key 0x33 200
+wait 0.3
+shot l07
+key 0x34 200
+wait 0.4
+shot l08
+down left
+wait 1.5
+up left
+shot l09
+wait 3
+shot l10
+key 0x34 200
+wait 0.3
+shot l11
+wait 3
+shot l12
+up up
+key tab 150
+wait 1
+shot l13
+key space 150
+wait 1
+shot l14
+key space 150
+wait 1
+key enter 150
+wait 1
+shot l15
+quit
