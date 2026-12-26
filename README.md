@@ -41,7 +41,8 @@ binary is not patched.
 smoothing, no wider view, no controller, and your settings left alone.
 
 **It was tested by script, not played by hand**, and only with Microsoft's
-software renderer. [docs/STATUS.md](docs/STATUS.md) says what was run.
+software renderer. No level has been won yet: the script gets about halfway
+through the first one. [docs/STATUS.md](docs/STATUS.md) says what was run.
 
 ## Getting started
 
@@ -112,7 +113,7 @@ Broadsides and the rest are picked up on the way.
 
 ## Status
 
-**In game.** See **[docs/STATUS.md](docs/STATUS.md)** for what was measured and
+**In game; no level won yet.** See **[docs/STATUS.md](docs/STATUS.md)** for what was measured and
 what was not tried.
 
 | Module | Base | Entries | What it is |
@@ -133,7 +134,8 @@ what was not tried.
 
 ## Contributors
 
-Overboard! by Psygnosis.
+See [CONTRIBUTORS.md](CONTRIBUTORS.md) for who did what, and
+[CONTRIBUTING.md](CONTRIBUTING.md) before a pull request.
 
 ## License
 

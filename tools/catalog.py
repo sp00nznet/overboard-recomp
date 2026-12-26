@@ -7,10 +7,9 @@ habits hide entries from a recursive descent instead, and are seeded here:
 
   * the static-initializer table: 6-byte records {type, priority, fn} that
     the CRT's __InitRtns walks through a pointer (the longest run of such
-    records in DGROUP: 169 of them, at 0x005C1012 in v1.0). The ~90 C++
-    static constructors (class registrations among them) live only there.
-  * a code address handed over as `push imm32` / `mov reg, imm32` (a class
-    factory passed to its registration call: CWerewolf's at 0x00555A60), or
+    records in DGROUP). C++ static constructors live only there.
+  * a code address handed over as `push imm32` / `mov reg, imm32` (a
+    callback passed to a registration call), or
     stored as data in DGROUP (callback tables), that no call names.
 
 About five minutes; skipped when the catalog exists (--force redoes it).

@@ -2,11 +2,12 @@
 
 Updated December 25, 2026. Everything here was driven by script, muted, on test
 machines whose Direct3D is WARP, Microsoft's software renderer. Every image is a
-frame `gpu3d` drew, never a screen read. Nobody has played it by hand yet.
+frame `gpu3d` drew, never a screen read. Nobody has played it by hand yet, and no
+level has been won, by script or otherwise.
 
 ## In game
 
-![A film's picture, the opening, the first level, its pause menu](img/game.png)
+![Region 1, level 1, twice](img/game.png)
 
 - The three opening films, in color and at their pace, and skipping them.
 - Every menu: one player, the password's six barrels, the ten save slots, the
@@ -88,7 +89,7 @@ played the level above. From the `.cue` and `.bin` the same files come out.
 On a test machine's desktop, worked by scripted keys: F11 to fullscreen and back
 to the same window, F10's menu, Alt+F4 (`ExitProcess(0)`).
 
-The controller, through a virtual one: Start opens and chooses in the
+The controller, through a virtual one (`tools/testpad.c`): Start opens and chooses in the
 menus and pauses the game, the d-pad and the stick move there; in the level the
 stick and A sail and turn, LT and RT fire (200 to 198), Y changes the view and a
 press of the right stick opens the map. Back goes back in a menu; B, X, LB and RB
