@@ -107,7 +107,7 @@ if (-not (Test-Path (Join-Path $T 'lift\lift32.py'))) {
   Run "Cloning pcrecomp" @('git', 'clone', '--depth', '1', 'https://github.com/sp00nznet/pcrecomp', $Toolkit)
 }
 # The toolkit pieces this game needs, each found by a line it adds.
-$need = @(@('native32', 'runtime\native32\native32.h', 'native32_input_synthetic'),
+$need = @(@('native32', 'runtime\native32\native32.h', 'native32_input_reacquire'),
           @('the shared presenter', 'runtime\present\present_win.c', 'present_attach'),
           @('the registry listing its values', 'runtime\native32\reg32.c', 'EnumValueA'),
           @('the CD''s volume', 'runtime\native32\mcicd32.c', 'cd_auxSetVolume'),

@@ -411,6 +411,7 @@ static int host_main(int argc, char** argv) {
     if (!g_ddraw) present_dpi_aware();
     DisableProcessWindowsGhosting();   /* a level takes longer to load than Windows waits */
     AddVectoredExceptionHandler(0, crash);
+    native32_input_reacquire(1);   /* it acquires the keyboard once, at start: a click elsewhere just then lost it for good */
     printf("Overboard! recomp host%s\n  lifted functions in dispatch: %u\n",
            g_headless ? " (headless)" : "", recomp_dispatch_count);
     if (!native32_modules_map(g_game, g_game, g_mods, NMODS)) return 1;

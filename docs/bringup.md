@@ -54,6 +54,10 @@ buffers of already transformed vertices. pcrecomp's `d3d6` answered DirectX 5 an
 - **The music slider did nothing.** It sets the volume of the CD's auxiliary
   device, which Windows has not listed since Vista. `native32_cdaudio` answers
   one now, and scales the music by it.
+- **No keyboard at all, when another window was in front at start.** The game
+  acquires its DirectInput keyboard once, at start, and drops it when that fails
+  (`0x0044FF1C`). The host turns on `native32_input_reacquire`: the first call answers
+  yes, and each read of a keyboard that is not acquired tries again.
 
 ## The CD check
 

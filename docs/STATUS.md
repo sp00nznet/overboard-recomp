@@ -15,6 +15,11 @@ frame `gpu3d` drew, never a screen read. Nobody has played it by hand yet.
   counter goes from 200 to 193), the pause menu.
 - Saving to a slot, quitting, and loading it in a new process, into the level.
 - Quitting from the main menu: `ExitProcess(0)`.
+- The other regions, for half a minute each: a saved game whose level number was
+  changed opened regions 2 to 7, each with its own sea and its own music track,
+  sailing and firing. Nobody won a level.
+
+![Regions 2, 3, 4, 5, 6 and 7](img/regions.png)
 
 The game steps itself 20 times a second and draws in between, so its speed does
 not follow the frame rate. On WARP at 1024x576 the films run at 25 frames a second,
@@ -36,3 +41,24 @@ game turns it to 0 before it changes tracks. Track 2's loudest sample is
 `Setup.cmd` from a fresh clone on a test machine, with the player's own zip: 224
 seconds, on a machine that had Python and the Build Tools. The program it built
 played the level above. From the `.cue` and `.bin` the same files come out.
+
+## The window and the controller
+
+@@
+
+`--classic` is a 640x480 window with a place of its own in `overboard.ini`, no
+controller, and the menus as they were.
+
+## Repeats
+
+The same short script (skip the films, move in the menu), 32 times in a row, half
+of them `--classic`: the menu moved every time. Before the last toolkit fix two
+runs in sixteen heard no key: pcrecomp took the game's keyboard for its mouse.
+That was in scripted runs only; a real keyboard does not pass through that code.
+
+## Not tried
+
+Playing by hand; a real graphics card; a real controller; finishing a level, so
+the films and screens after it; multiplayer beyond its lobby; the game's own
+resolution, sky and filter settings beyond a look at their page; a real CD in a
+drive.
