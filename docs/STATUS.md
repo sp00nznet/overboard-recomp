@@ -1,5 +1,38 @@
 # Status
 
-Updated 2026-12-25. Everything here was driven by script, muted, on a test machine
-whose Direct3D is WARP, Microsoft's software one. Every image is a frame `gpu3d`
-drew, never a screen read.
+Updated December 25, 2026. Everything here was driven by script, muted, on test
+machines whose Direct3D is WARP, Microsoft's software renderer. Every image is a
+frame `gpu3d` drew, never a screen read. Nobody has played it by hand yet.
+
+## In game
+
+![A film's picture, the opening, the first level, its pause menu](img/game.png)
+
+- The three opening films, in color and at their pace, and skipping them.
+- Every menu: one player, the password's six barrels, the ten save slots, the
+  multiplayer lobby, all the options pages, *Jump Overboard?*, the pause menu.
+- Region 1, level 1: sailing, turning, running aground, firing to both sides (the
+  counter goes from 200 to 193), the pause menu.
+- Saving to a slot, quitting, and loading it in a new process, into the level.
+- Quitting from the main menu: `ExitProcess(0)`.
+
+The game steps itself 20 times a second and draws in between, so its speed does
+not follow the frame rate. On WARP at 1024x576 the films run at 25 frames a second,
+the menus at 23 to 55 and the level at 28 to 42.
+
+## Sound
+
+`--wav` keeps what DirectSound plays. Eight half-second windows of effects were
+compared with the samples in the player's `RES.RDT`: five match at 0.77 to 0.91,
+where the same windows played backwards reach 0.68 at most. The other three have
+several effects at once, or none long enough to tell.
+
+The music is the CD's: track 2 in the menus, track 6 in the first level. The
+game turns it to 0 before it changes tracks. Track 2's loudest sample is
+18,741; at the 86% the game asks for that is 16,117, and 16,126 was measured.
+
+## Setup
+
+`Setup.cmd` from a fresh clone on a test machine, with the player's own zip: 224
+seconds, on a machine that had Python and the Build Tools. The program it built
+played the level above. From the `.cue` and `.bin` the same files come out.
