@@ -10,6 +10,7 @@ Every run is `overboard.exe --run --headless --script FILE`, muted
 | `explore.txt` | every menu |
 | `save.txt`, `load.txt` | saves slot 1 as "abs"; a new process loads it into the level |
 | `quit.txt` | out of the game from the main menu |
+| `region.txt` | loads slot 1, sails and fires: byte `0x21` of `SaveGame.000` is the level, 1 to 27 |
 
 The commands are listed at the top of `src/runtime/script.c`. `shot NAME` keeps
 the picture the game presents next, never the screen. `--wav FILE` keeps what

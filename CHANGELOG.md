@@ -11,5 +11,7 @@
 - The sea had gaps between its tiles: the game takes our scaled drawing for a
   graphics card that fills bottom edges, and corrects for it
   ([docs/bringup.md](docs/bringup.md)).
+- The keyboard works when another window was in front at start: the game asked for it
+  once, and gave up.
 - An Xbox controller, as player 1's keys; `controller.ini` changes it.
 - `Setup.cmd` takes the `.cue`, or a `.zip` that holds it.

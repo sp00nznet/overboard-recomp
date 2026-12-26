@@ -44,7 +44,13 @@ played the level above. From the `.cue` and `.bin` the same files come out.
 
 ## The window and the controller
 
-@@
+On a test machine's desktop, worked by scripted keys: F11 to fullscreen and back
+to the same window, F10's menu, Alt+F4 (`ExitProcess(0)`).
+
+The controller, through a virtual one: Start opens and chooses in the
+menus and pauses the game, the d-pad and the stick move there; in the level the
+stick and A sail and turn, LT and RT fire (200 to 198), Y changes the view and a
+press of the right stick opens the map. B, X, LB, RB and Back were not looked at.
 
 `--classic` is a 640x480 window with a place of its own in `overboard.ini`, no
 controller, and the menus as they were.
@@ -55,6 +61,11 @@ The same short script (skip the films, move in the menu), 32 times in a row, hal
 of them `--classic`: the menu moved every time. Before the last toolkit fix two
 runs in sixteen heard no key: pcrecomp took the game's keyboard for its mouse.
 That was in scripted runs only; a real keyboard does not pass through that code.
+
+## Known
+
+- A thin line across the weapon dial, where its two halves meet, in any window
+  larger than 640x480. Not in `--classic`. See [bringup.md](bringup.md).
 
 ## Not tried
 

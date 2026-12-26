@@ -78,3 +78,9 @@ image, has those tracks, so it passes; with any other disc it does not.
 - The screen's edges are at `0x004E255C` and `0x004E2560` (width, height), and the
   clip rectangle at `0x004E21D0` to `0x004E21DC`.
 - Textures are 16-bit, up to 256x256, four sea tiles to a page.
+- The line across the weapon dial: its halves meet exactly, at y = 102, but the
+  game adds a tenth of a texel to its texture coordinates (`0x00455BF6`,
+  `0x00461529`, `0x00464B9A`), enough to pick the right texel at 640x480. In a
+  larger window the last row falls past the picture, on a hole of the texture page.
+- In the levels the game draws 260 to 590 batches and 500 to 1,050 triangles a
+  picture; the menu, whose pictures are cut into tiles, 1,640 and 2,580.
