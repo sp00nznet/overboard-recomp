@@ -80,9 +80,10 @@ game turns it to 0 before it changes tracks. Track 2's loudest sample is
 
 ## Setup
 
-`Setup.cmd` from a fresh clone on a test machine, with the player's own zip: 224
-seconds, on a machine that had Python and the Build Tools. The program it built
-played the level above. From the `.cue` and `.bin` the same files come out.
+`Setup.cmd` from a fresh clone on a test machine, with a folder holding the player's
+own zip, and pcrecomp fetched from GitHub (`1ed45b6`): 164 seconds, on a machine that
+had Python and the Build Tools. The program it built played one of the recorded demos
+with both settings off and on: the same states. From the `.cue` and `.bin` the same files come out.
 
 ## The window and the controller
 
