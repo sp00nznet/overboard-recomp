@@ -66,21 +66,50 @@ of tracks 2 to 20 with a table (`0x004B6454`): "Overboard! requires the original
 CD to run." It is lifted as it is. `game\music.cue`, made from the player's own
 image, has those tracks, so it passes; with any other disc it does not.
 
-## For a wider and sharper picture
+## The line across the weapon dial
 
-- Vertices reach Direct3D as whole 16-bit screen coordinates
-  (`0x0046B4D4` projects, `0x0042DC14` clips and draws the sea), so at a larger
-  window the 3D is smooth at its edges but moves in steps of a 640x480 pixel. A
-  sharper motion needs the fraction the projection throws away.
-- The game itself takes any listed 16-bit mode (16 at most) from its pause menu;
-  its projection scales with the mode's size (`0x004CA53C`). Listing the window's
-  own size there is the shortest way to a sharper and a wider picture both.
-- The screen's edges are at `0x004E255C` and `0x004E2560` (width, height), and the
-  clip rectangle at `0x004E21D0` to `0x004E21DC`.
-- Textures are 16-bit, up to 256x256, four sea tiles to a page.
-- The line across the weapon dial: its halves meet exactly, at y = 102, but the
-  game adds a tenth of a texel to its texture coordinates (`0x00455BF6`,
-  `0x00461529`, `0x00464B9A`), enough to pick the right texel at 640x480. In a
-  larger window the last row falls past the picture, on a hole of the texture page.
+The dial is two pictures, one under the other, and they meet exactly, at y = 102.
+Each is a rectangle on a texture page, with holes around it, and the game gives
+the rectangle's exact edges to Direct3D (plus a tenth of a texel, `0x00465BA8` and
+the double at `0x004B45F4`, for cards that round down). At 640x480 every pixel
+takes the texel it should. In a larger window the filter mixes two texels, and
+along an edge the second one is the hole: half of the dial's last row, and of the
+first one below it, was the sea. The same thing put specks beside the digits and
+lines across the pause menu's scroll.
+
+In a level the host moves the edges of the panel's pictures to the middle of their
+last texels, half a texel in, without the tenth (`whole_edges` in
+`src/runtime/view.c`). At 640x480, the size of `--classic`'s window, nothing is
+moved.
+
+## The wider view
+
+`src/runtime/view.c`. The game itself takes any mode in its table (`0x00530410`)
+from its pause menu, and its projection, its clipping and its panel follow the
+mode. In a level the host asks for one more, through the same request
+(`0x004C2F54`): as high as the mode the player chose, and as wide as the window's
+shape makes it, up to 21:9. The panel keeps its size, since the height is the
+same. The lens (`0x004EE498`) goes with the width, which would only have enlarged
+the picture; it is put back to that of 4:3, so the sides show more sea. Outside a
+level the mode is the player's own again, and `ob.cfg` never hears of it.
+
+## The smooth motion
+
+The levels are simulated in steps of 25 ms, but everything is placed at each
+picture's own time: the game already moves at every picture it draws. What made
+it step in a large window is that it puts each corner on a whole pixel of its
+640x480 (`0x0046B4D4` projects; the sea is clipped at `0x0042DC14`).
+
+With the setting on, the game is told, while it draws the scene and only then, of
+a screen four times as wide and as high; the vertices it wrote are divided by
+four before Direct3D has them. Pieces of a wall each reckon the corner they share,
+and may be a step apart: whole pixels hid that, quarters let the sea through, so a
+corner one step from another of the same picture is put on it. The scene is one function (`0x0046A160`) and the
+sea after it another (`0x00436890`), so the panel and the menus are outside. The
+game's own places in front of the lens are no finer than that.
+
+## The rest
+
 - In the levels the game draws 260 to 590 batches and 500 to 1,050 triangles a
   picture; the menu, whose pictures are cut into tiles, 1,640 and 2,580.
+- Textures are 16-bit, up to 256x256, four sea tiles to a page.

@@ -1,0 +1,50 @@
+# the game's own recorded demo 2 of 0..4 (the seed word 4C2F34 picks it: 7, 1, 16, 2, 5)
+opened psyglogo 60
+wait 1
+vk 0x1B
+opened dolby 20
+wait 1
+vk 0x1B
+opened intro 20
+wait 1
+vk 0x1B
+wait 3
+poke 4C2F36 0
+poke 4C2F34 16
+poke 4E3AF6 0
+poke 4E3AF4 0
+until 4B8488 != 0 30
+wait 1
+state 50 0.04
+shot d00
+state 50 0.04
+shot d01
+state 50 0.04
+shot d02
+state 50 0.04
+shot d03
+state 50 0.04
+shot d04
+state 50 0.04
+shot d05
+state 50 0.04
+shot d06
+state 50 0.04
+shot d07
+state 50 0.04
+shot d08
+state 50 0.04
+shot d09
+state 50 0.04
+shot d10
+state 50 0.04
+shot d11
+state 50 0.04
+shot d12
+state 50 0.04
+shot d13
+state 50 0.04
+shot d14
+state 50 0.04
+shot d15
+quit

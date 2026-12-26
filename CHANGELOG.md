@@ -15,3 +15,14 @@
   once, and gave up.
 - An Xbox controller, as player 1's keys; `controller.ini` changes it.
 - `Setup.cmd` takes the `.cue`, or a `.zip` that holds it.
+- *Wider view* (F10, off at first): the levels fill a wide window, up to 21:9, by
+  the game's own drawing; films, menus and the lens stay as they were.
+- *Smooth motion* (F10, off at first): the scene's corners on quarters of a
+  640x480 pixel, not on whole ones.
+- The line across the weapon dial in larger windows is gone, and the specks beside
+  its digits: the filter mixed in the holes around the pictures.
+- The main menu draws twice as fast without a graphics card: pcrecomp's `gpu3d`
+  sends draws of one state together.
+- `--step`, `state`, `sail` and `fight` in scripts, `--profile`, and
+  `tools/compare_states.py`: the same script gives the same game state with every
+  setting on and off, over the game's own five recorded demos.

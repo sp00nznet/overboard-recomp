@@ -19,6 +19,7 @@
 #define COBJMACROS
 #include <windows.h>
 #include <objbase.h>
+#include <mmsystem.h>
 #include <stdio.h>
 #include <tlhelp32.h>
 #include <stdlib.h>
@@ -31,6 +32,7 @@
 #include "gpu3d/gpu3d.h"
 #include "gpu3d/d3d6.h"
 #include "present/present.h"
+#include "view.h"
 
 #define OB_BASE 0x00400000u
 
@@ -138,7 +140,7 @@ static const char k_controller[] =
     "back = BACKSPACE ; back in a menu\r\n"
     "right_stick = SPACE ; map\r\n";
 static WNDPROC g_game_proc;
-static int g_classic, g_ddraw;      /* --classic, --ddraw */
+static int g_classic, g_ddraw, g_profile;   /* --classic, --ddraw, --profile */
 static LRESULT CALLBACK host_wndproc(HWND h, UINT m, WPARAM wp, LPARAM lp) {
     if ((m == WM_SIZE && wp != SIZE_MINIMIZED) ||
         (m == WM_WINDOWPOSCHANGED && !(((WINDOWPOS*)lp)->flags & SWP_NOSIZE) && !IsIconic(h)))
@@ -169,8 +171,22 @@ static void attach_window(void) {
     GetClientRect(w, &r);
     fprintf(stderr, "[host] the window: %dx%d (F10 settings, F11 fullscreen)\n", (int)r.right, (int)r.bottom);
 }
-static void menu(void* m) { (void)m; }
-static void command(int id) { (void)id; }
+/* F10's items: the picture's settings (view.c), kept in overboard.ini. --classic has none. */
+static struct { const char *key, *label; int* on; } g_views[] = {
+    { "wide", "Wider view", &view_wide }, { "smooth", "Smooth motion", &view_smooth },
+};
+static void menu(void* m) {
+    for (int i = 0; i < 2 && !g_classic; i++) AppendMenuA((HMENU)m, *g_views[i].on ? MF_CHECKED : 0, i + 1, g_views[i].label);
+}
+static void command(int id) {
+    if (id < 1 || id > 2 || g_classic) return;
+    *g_views[id - 1].on = !*g_views[id - 1].on;
+    present_ini_set_int(present_title.section, g_views[id - 1].key, *g_views[id - 1].on);
+}
+extern DWORD script_step;            /* --step MS: the game's clocks move that much a picture */
+DWORD script_clock(DWORD real);
+static void shim_GetTickCount(void) { RET(script_clock(GetTickCount()), 0); }
+static void shim_timeGetTime(void) { RET(script_clock(timeGetTime()), 0); }
 /* At start the game draws two quads and reads (50,100) back (0x46B664) to learn
  * whether the card fills bottom edges too, and if so pulls every tile's bottom up
  * a line (0x42E042). Drawn at the window's size, that edge falls inside the pixel
@@ -180,6 +196,8 @@ static void command(int id) { (void)id; }
 static void shim_PeekMessageA(void) {
     attach_window();
     OB_BOTTOM_EDGES = 0;
+    view_tick();
+    script_clock(0);                /* some menus read no clock */
     BOOL got = PeekMessageA((LPMSG)(uintptr_t)ARG(0), (HWND)(uintptr_t)ARG(1), ARG(2), ARG(3), ARG(4));
     RET(got, 5);
 }
@@ -187,6 +205,7 @@ static void shim_PeekMessageA(void) {
 void shim_DirectSoundCreate(void);   /* sound.c: --wav */
 void sound_tap(const char* path);
 void script_start(const char* path);
+void profile_start(HANDLE main_thread);
 
 /* What the disc's installer wrote: HKLM\SOFTWARE\Psygnosis\Studios\Overboard!.
  * native32's private registry (reg32) serves it from overboard.reg beside the
@@ -221,6 +240,8 @@ static void shim_LoadLibraryA(void) {
 
 static native32_shim_t g_shims[] = {
     { "PeekMessageA", shim_PeekMessageA },
+    { "GetTickCount", shim_GetTickCount },
+    { "timeGetTime", shim_timeGetTime },
     { "LoadLibraryA", shim_LoadLibraryA },
     { "DirectSoundCreate", shim_DirectSoundCreate },
     { "DirectDrawCreate", shim_DirectDrawCreate },
@@ -368,6 +389,7 @@ static int host_main(int argc, char** argv) {
             g_gpu3d.filter = GPU3D_FILTER_GAME, g_gpu3d.msaa = 1, g_gpu3d.scale = GPU3D_NEAREST;
         }
     present_load_settings();   /* overboard.ini beside the program; the command line wins */
+    for (int i = 0; i < 2 && !g_classic; i++) *g_views[i].on = present_ini_int(present_title.section, g_views[i].key, 0);
     for (int i = 1; i < argc; i++) {
         int n = recomp_trace_arg(argc, argv, i);
         if (n) { i += n - 1; continue; }
@@ -378,8 +400,12 @@ static int host_main(int argc, char** argv) {
         else if (!strcmp(argv[i], "--peek") && i + 1 < argc && g_peek_n < 16) g_peek[g_peek_n++] = strtoul(argv[++i], NULL, 16);
         else if (!strcmp(argv[i], "--watchdog") && i + 1 < argc) g_watchdog_s = strtoul(argv[++i], NULL, 0);
         else if (!strcmp(argv[i], "--script") && i + 1 < argc) script = argv[++i];
+        else if (!strcmp(argv[i], "--step") && i + 1 < argc) script_step = strtoul(argv[++i], NULL, 0);
+        else if (!strcmp(argv[i], "--wide")) view_wide = !g_classic;
+        else if (!strcmp(argv[i], "--smooth")) view_smooth = !g_classic;
         else if (!strcmp(argv[i], "--size") && i + 1 < argc && sscanf(argv[i + 1], "%dx%d", &g_size_w, &g_size_h) == 2) i++;
         else if (!strcmp(argv[i], "--msaa") && i + 1 < argc) g_gpu3d.msaa = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--profile")) g_profile = 1;
         else if (!strcmp(argv[i], "--files")) g_files = 1;
         else if (!strcmp(argv[i], "--native-trace")) native32_trace_native = 1;
         else if (!strcmp(argv[i], "--d3d6-log")) g_d3d6.log = 1;
@@ -392,7 +418,8 @@ static int host_main(int argc, char** argv) {
         else {
             printf("usage: overboard [--run] [--headless] [--game DIR] [--music CUE] [--watchdog S] [--peek VA] [--script FILE]\n"
                    "              [--msaa N] [--files]\n"
-                   "              [--d3d6-log] [--wav FILE] [--classic] [--ddraw] [--size WxH] [--fullscreen] [--native-trace] [--callbacks] [-- \"GUEST ARGS\"]\n"
+                   "              [--wide] [--smooth] [--classic] [--size WxH] [--fullscreen] [--ddraw]\n"
+                   "              [--step MS] [--profile] [--wav FILE] [--d3d6-log] [--native-trace] [--callbacks] [-- \"GUEST ARGS\"]\n"
                    "  without --run: map and bind OB.EXE, then stop (no window)\n");
             recomp_trace_help();
             return argv[i][1] == 'h' || argv[i][2] == 'h' ? 0 : 1;
@@ -436,6 +463,7 @@ static int host_main(int argc, char** argv) {
     DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &g_main_thread, 0, FALSE,
                     DUPLICATE_SAME_ACCESS);
     if (g_watchdog_s) CloseHandle(CreateThread(NULL, 0, watchdog, NULL, 0, NULL));
+    if (g_profile) profile_start(g_main_thread);
     if (script) script_start(script);
     printf("  entering 0x%08X\n\n", entry);
     if (!native32_attach_imports(OB_BASE)) return 1;

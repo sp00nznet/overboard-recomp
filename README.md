@@ -16,8 +16,16 @@ binary is not patched.
   longer has a driver for. Here they are drawn on Direct3D 11.
 - **Every pixel of the window**: the sea, the ships and the town are real 3D,
   drawn at the window's own size with 4x multisampling.
+- **A wider view** (F10, *Wider view*; off at first): in the levels the picture
+  fills a wide window, up to 21:9. The game draws the sea at the sides itself;
+  nothing is stretched and nothing is cut off. Films and menus stay 4:3.
+
+  ![The same moment of the game's own demo, as made and with the wider view](docs/img/wide.png)
+- **Smooth motion** (F10, *Smooth motion*; off at first): the 1997 game puts every
+  corner on a whole pixel of 640x480, so in a big window ships and shores step.
+  With this they are placed on quarters of one. The game's own rules run the same.
 - **Its own window**: F11 or Alt+Enter gives borderless fullscreen, F10 a
-  settings menu; kept in `overboard.ini`. The picture is 4:3, as made.
+  settings menu; kept in `overboard.ini`. The picture is 4:3, as made, unless you widen it.
 - **The CD's music from your image**, with the game's own volume slider and
   fades, which Windows has not answered since Vista.
 - **An Xbox controller** for player 1; `controller.ini` (F10, *Edit
@@ -25,11 +33,15 @@ binary is not patched.
 - **Nothing to install**: no registry keys (a private `overboard.reg` beside the
   program holds what the installer wrote). Saves and settings are in `saves\`
   beside the program.
-- For harnesses: `--headless`, `--watchdog S`, `--wav FILE`, `--size WxH` and
-  `--script FILE`, a player made of text: keys, waits, screenshots.
+- For harnesses: `--headless`, `--watchdog S`, `--wav FILE`, `--size WxH`,
+  `--step MS` (a clock of its own), `--profile` and `--script FILE`, a player made
+  of text: keys, waits, sailing, screenshots, the game's state.
 
 `--classic` is the look of 1997: a 640x480 window, the game's own filter, no
-smoothing and no controller.
+smoothing, no wider view, no controller, and your settings left alone.
+
+**It was tested by script, not played by hand**, and only with Microsoft's
+software renderer. [docs/STATUS.md](docs/STATUS.md) says what was run.
 
 ## Getting started
 
@@ -94,6 +106,9 @@ the controller presses these keys.
 
 Films are skipped with Esc or Enter. The game draws at the window's own size,
 so there are no scaling modes to pick, and it has no use for a mouse.
+
+The first weapon is the cannon in the bow: both fire keys shoot it ahead.
+Broadsides and the rest are picked up on the way.
 
 ## Status
 

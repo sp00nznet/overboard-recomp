@@ -29,6 +29,8 @@ add_executable(overboard
   src/runtime/host.c
   src/runtime/sound.c
   src/runtime/script.c
+  src/runtime/view.c
+  src/runtime/profile.c
   ${PCRECOMP}/runtime/native32/native32.c
   ${PCRECOMP}/runtime/native32/modules32.c
   ${PCRECOMP}/runtime/native32/mcicd32.c
