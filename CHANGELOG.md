@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.1.0] - 2026-12-30
 
 - 2026-12-25: first lift. `OB.EXE` (Windows, October 24, 1997): 6,318 functions,
   0 lift errors, 0 unresolved imports, built at /O1.
